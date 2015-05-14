@@ -1,7 +1,7 @@
 # Architecture
 DEF is divided into one server part and unlimited amount of Deploy Agents. The server part consists of a web interface (Web UI) and a Scheduler service. 
  
-
+![](https://github.com/Baud-UCS/DEF/blob/develop/docs/en/images/def-architektura.png)
 
 ## Deploy Agents (Update Service)
 Update Service is running on client computers, i.e. computers to which products are deployed. The Update Service accepts requests for package installations from the Scheduler Service. The service handles these requests, i.e. installs the packages on the machine on which it itself is running. Results of installations are written to a local file, these results are then read by the Scheduler service, which saves it to the database. Deploy agents themselves have no access to the database. 
