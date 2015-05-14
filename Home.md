@@ -1,1 +1,1 @@
-Welcome to the DEF wiki!
+Welcome to the DEF wiki! Please select a page from the menu on the right.
