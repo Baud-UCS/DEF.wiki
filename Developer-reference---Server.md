@@ -1,0 +1,43 @@
+The server side of DEF consists of two main parts: Web UI and Scheduler. Both parts share the same database as the UI is responsible for all planning deploys and all the configuration whereas Scheduler processes planned deploys.
+
+# Scheduler
+As scheduler is meant to run all the time and process planned jobs ion certain time, it uses [Hangfire](http://hangfire.io/) to carry out these tasks. In can run as a Windows service as well as inside IIS (either standalone or inside of the UI web application.)
+
+# Web UI application
+Web UI appliaction is implemented as an ASP.NET MVC application.
+[Glimpse](http://getglimpse.com/) and [ELMAH](https://code.google.com/p/elmah/) are included to make development easier.
+
+Client libraries are downloaded through [Bower](http://bower.io/) as it much widely used than NuGet and is also the recommended way for new ASP.NET projects. Build process uses [Gulp](http://gulpjs.com/) to prepare client side files such as CSS or JavaScript.
+
+## Forms
+All forms in the application are made with [ChameleonForms](https://github.com/MRCollective/ChameleonForms).
+
+## NuGet server
+Web UI also acts as a NuGet repository for all deploy packages. This is done using [NuGet.Server](https://www.nuget.org/packages/NuGet.Server/) package.
+
+# Shared business logic
+Both, Web UI and Scheduler use the same business logic as long as the logic is not specific for their respective purpose (web UI, scheduled task execution.)
+
+Logic resides mainly in three types of objects:
+
+#### Providers
+Providers are simple services that provide simple, usually infrastructure, functions.
+
+_Example: CurrentUserProvider, AgentAdapterProvider_
+
+#### Repositories
+Repositories provide simple business actions inside a specific area, usually related to data storage. Repositories are covered by `Unit of work` objects that are responsible for persisting changes caused by repositories.
+
+_Example: UsersRepository, InstallationsRepository_
+
+#### Services
+When a complicated business logic needs to be carried out or the process requires conduction of several other services, repositories, or providers, it shall be done inside a service.
+
+_Example: AgentDeployService, SecurityService_
+
+## Dependency injection
+All objects are composed together using dependecy injection container [Unity](https://unity.codeplex.com/)
+
+## Data access
+Relational database is used as data storage. It is accessed using Entity Framework 6 Code First. EF DbContext is encapsulated inside a _Unit of work_ object that provides the Context to its repositories.
+
