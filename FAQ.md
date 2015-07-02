@@ -1,3 +1,11 @@
+### What are the key features of DEF as automatic deployment tool?
+
+* DEF stores the configuration parameters on agent instead of packing them into the deploy package. Thus, no package has any information about the target it is about to be deployed to. If configuration changes or a new target server is created, there is no need to create a new package - just configure the target agent and redeploy the same package.
+
+* UI is structured around the hierarchy of Project-Application-Deploy Target. This makes it easier to manage complicated solutions ('projects') consisting of several applications (e.g., Public web, Admin web, Database, Reports, etc.) being deployed even to different computers within one environment.
+
+* Deploy process is carried out by PowerShell scripts and thus can be freely customized.
+
 ### Hey isn't DEF just a shameless copy of Octopus deploy?
 Well, good question but the answer is NO. 
 
