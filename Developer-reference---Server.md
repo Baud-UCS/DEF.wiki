@@ -15,6 +15,11 @@ All forms in the application are made with [ChameleonForms](https://github.com/M
 ## NuGet server
 Web UI also acts as a NuGet repository for all deploy packages. This is done using [NuGet.Server](https://www.nuget.org/packages/NuGet.Server/) package.
 
+## String resources
+All strings displayed to users are found in the Resources project. In the project you'll find StringResources.resx, which is a simple key-value file. If you want to add a new language, simply add a new file named StringResources.CultureCode.resx, where CultureCode is one of [recognised culture codes] (https://arvindlounge.wordpress.com/2009/03/15/list-of-culture-codes/) (eg.: StringResources.cs-CZ.resx for Czech).
+
+In order to use the strings in the application, you need to import the Baud.Deployment.Resources namespace, then you simply use StringResources.YourStringKey (eg.: StringResources.AddNewServer). For now, the application determines the language to use according to your OS settings. If it doesn't find a proper language file, it then defaults to English.
+
 # Shared business logic
 Both, Web UI and Scheduler use the same business logic as long as the logic is not specific for their respective purpose (web UI, scheduled task execution.)
 
@@ -40,4 +45,3 @@ All objects are composed together using dependecy injection container [Unity](ht
 
 ## Data access
 Relational database is used as data storage. It is accessed using Entity Framework 6 Code First. EF DbContext is encapsulated inside a _Unit of work_ object that provides the Context to its repositories.
-
