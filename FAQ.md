@@ -9,6 +9,6 @@
 ### Hey isn't DEF just a shameless copy of Octopus deploy?
 Well, good question but the answer is NO. 
 
-We started to work on DEF v1 back in 2012 when there was no such solution. By the time we had our prototype that confirmed the idea of using NuGet ready, first information about Octopus deploy started to emerge. We had internal debate in [Baud](www.baud.cz) to decide whether continue with our custom solution or wait for the commercial tool. We decided to keep going with DEF which proved itself to be a good move because we wanted several specific features in UI which are not present in Octopus deploy even today.
+We started to work on DEF v1 back in 2012 when there was no such solution. By the time we had our prototype that confirmed the idea of using NuGet ready, first information about Octopus deploy started to emerge. We had internal debate in [Baud](http://www.baud.cz) to decide whether continue with our custom solution or wait for the commercial tool. We decided to keep going with DEF which proved itself to be a good move because we wanted several specific features in UI which are not present in Octopus deploy even today.
 
 As DEF v1 was our in-house solution which saved us a lot of work, we wanted new features such as scheduled deployment. That's when we decided to create a second version of DEF from scratch (some decisions from DEF v1 turned out to be unnecessary such as deploy agent being also a NuGet server, etc.) And since we love open-source as well as new challenges, we want to know what is it like to maintain an open source project.
