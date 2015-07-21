@@ -45,3 +45,16 @@ All objects are composed together using dependecy injection container [Unity](ht
 
 ## Data access
 Relational database is used as data storage. It is accessed using Entity Framework 6 Code First. EF DbContext is encapsulated inside a _Unit of work_ object that provides the Context to its repositories.
+
+# Database
+The application automatically creates its database as specified in `web.config` file. However, a database created in this way will be completely empty.
+
+If you want to seed some initial data, you have to run database migrations manually. To do so, follow these steps:
+
+1. Open _Package Manager Console_ window in Visual Studio
+1. Set the _Default project_ to `Database`
+1. Run following commands: 
+  * `Update-Database -ConfigurationTypeName SecurityConfiguration`
+  * `Update-Database -ConfigurationTypeName DeploymentConfiguration`
+
+Note: Since the migrations use connection string from `Database\app.config`, make sure the connection string matches the one in `Web\web.config`.
