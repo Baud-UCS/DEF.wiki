@@ -57,6 +57,6 @@ If you want to seed some initial data, you have to run database migrations manua
   * `Update-Database -ConfigurationTypeName SecurityConfiguration`
   * `Update-Database -ConfigurationTypeName DeploymentConfiguration`
 
-Note: Since the migrations use connection string from `Database\app.config`, make sure the connection string matches the one in `Web\web.config`.
+_Note: Since the migrations use connection string from `Database\app.config`, make sure the connection string matches the one in `Web\web.config`._
 
 The same actions work if you already have database created but want to update its structure (`-f` switch might be needed with the `Update-Database` commands.)
